@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b0b0c%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Impact,sans-serif%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23e2382b%22%3EU%3C/text%3E%3C/svg%3E" />
+  <!-- Fuentes locales (src/fonts.css, woff2 subconjunto latin). Precarga solo la principal (titulares). -->
+  <link rel="preload" href="/angel-unzueta-demo/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:site_name" content="Angel Unzueta" />
+  <meta property="og:type" content="website" />
+  <!-- TRANSICIÓN ENTRE PÁGINAS (cortina de tinta) — crítico e inline para que el PRIMER pintado ya salga tapado,
+       en el estado exacto en que terminó la salida, sin esperar al CSS ni al JS del módulo. -->
+  <style>
+    html { background: #0b0b0c; }
+    /* Barrido de tinta = panel que se desplaza + contenido que se desplaza al revés (equivale a un clip-path, pero
+       con transform, que el navegador anima en el compositor: no se congela aunque la página nueva esté cargando). */
+    #curtain { position: fixed; inset: 0; z-index: 190; overflow: hidden; pointer-events: none; transform: translate3d(0, -100%, 0); will-change: transform; }
+    #curtain .ct-in { position: absolute; inset: 0; background: #0b0b0c; display: grid; place-items: center; transform: translate3d(0, 100%, 0); will-change: transform; }
+    #curtain .ct-in::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #e2382b; }
+    html.pt #curtain, html.pt #curtain .ct-in { transform: none; }
+    .ct-logo { font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 4vw, 54px); color: #f1ece2; letter-spacing: .02em; }
+    .ct-logo b { color: #e2382b; }
+    /* el preloader de la home solo en la primera visita de la sesión, nunca en medio de una transición */
+    html.pt #loader, html.seen #loader { display: none; }
+    /* Nota: probé las View Transitions entre documentos (@view-transition) y en Chrome retienen ~0,5 s el primer
+       fotograma animado de la página nueva: la cortina se quedaba quieta. Sin ellas el barrido arranca en ~70 ms. */
+  </style>
+  <script>
+    // Síncrono, antes del primer pintado: si venimos de un enlace interno (marca 'pt') o la página se está
+    // pre-renderizando (solo se activa al pulsar un enlace nuestro), la cortina arranca cerrada.
+    (function () {
+      var h = document.documentElement;
+      try { if (sessionStorage.getItem('pt') || document.prerendering) h.classList.add('pt'); if (sessionStorage.getItem('seen')) h.classList.add('seen'); } catch (e) {}
+    })();
+  </script>
+  <!-- Pre-render de la página de destino al pasar el ratón / tocar (Chrome); en otros navegadores, prefetch desde core.js -->
+  <script type="speculationrules">
+    { "prerender": [{ "source": "document", "eagerness": "moderate",
+        "where": { "and": [ { "href_matches": "/*" },
+          { "not": { "selector_matches": "[target=_blank], .o-art, #n-feature a, #n-grid a, [data-no-prerender]" } } ] } }] }
+  </script>
+
+  <title>Black Widow — Original Artwork — Angel Unzueta</title>
+  <meta name="description" content="Original artwork by Angel Unzueta currently available. All sales handled exclusively by The Green Room Comic Art." />
+  <meta property="og:title" content="Black Widow — Original Artwork — Angel Unzueta" />
+  <meta property="og:description" content="Original artwork by Angel Unzueta currently available. All sales handled exclusively by The Green Room Comic Art." />
+  <link rel="canonical" href="https://angelunzueta.com/available-original-artwork/artwork-black-widow/" />
+  <script type="module" crossorigin src="/angel-unzueta-demo/assets/available-BHYBpsZ1.js"></script>
+  <link rel="modulepreload" crossorigin href="/angel-unzueta-demo/assets/core-CAuLW-5y.js">
+  <link rel="modulepreload" crossorigin href="/angel-unzueta-demo/assets/data-V0xtLOZ3.js">
+  <link rel="stylesheet" crossorigin href="/angel-unzueta-demo/assets/core-BLLt33HD.css">
+</head>
+<body data-page="/angel-unzueta-demo/available-original-artwork/" data-theme="gallery">
+    <div id="curtain" aria-hidden="true"><div class="ct-in"><span class="ct-logo">Angel <b>Unzueta</b></span></div></div>
+  <div id="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"><em id="c-label"></em></span></div>
+
+  <header id="nav">
+    <a href="/angel-unzueta-demo/" class="logo" data-route="/angel-unzueta-demo/">Angel <b>Unzueta</b></a>
+    <!-- Mismos ítems, orden, textos y URL que angelunzueta.com -->
+    <nav id="menu-nav" aria-label="Main">
+      <a href="/angel-unzueta-demo/" data-route="/angel-unzueta-demo/">Home</a><a href="/angel-unzueta-demo/portfolio/" data-route="/angel-unzueta-demo/portfolio/">Portfolio</a><a href="/angel-unzueta-demo/available-original-artwork/" data-route="/angel-unzueta-demo/available-original-artwork/">Available Original Artwork</a><a href="/angel-unzueta-demo/about/" data-route="/angel-unzueta-demo/about/">About</a><a href="/angel-unzueta-demo/news/" data-route="/angel-unzueta-demo/news/">News</a>
+    </nav>
+    <button id="menu" aria-label="Menu" aria-controls="menu-nav" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+
+  <main>
+    <!-- AVAILABLE ORIGINAL ARTWORK: galería con filtros, orden y vista de detalle -->
+    <section class="originals page-first" id="available" data-theme="gallery">
+      <div class="orig-head">
+        <div>
+          <p class="sec-k">Available original artwork</p>
+          <h1 class="h1 light">One of a kind.<br /><em>On your wall.</em></h1>
+        </div>
+        <p class="lead light">Original artwork currently available through official representation. All sales are handled exclusively by <a href="https://thegreenroomcomicart.com/artists/angelunzueta/" target="_blank" rel="noopener">The Green Room Comic Art</a>. Additional pieces, including sketches, original comic pages, and commissions, are available upon request.</p>
+      </div>
+      <div class="o-stage" id="o-stage">
+      <div class="o-tools" id="o-tools">
+        <div class="o-group" role="group" aria-label="Filter by universe"><span class="o-lab">Universe</span><div class="chips dark" id="o-uni"></div></div>
+        <div class="o-group" role="group" aria-label="Filter by medium"><span class="o-lab">Medium</span><div class="chips dark" id="o-med"></div></div>
+        <div class="o-group o-sort"><label class="o-lab" for="o-sort">Sort</label>
+          <select id="o-sort"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="size">Size: largest first</option><option value="az">Title: A–Z</option></select>
+        </div>
+        <p class="o-count" id="o-count" aria-live="polite"></p>
+      </div>
+      <div class="o-grid" id="o-grid"></div>
+      <p class="o-empty" id="o-empty" hidden>No pieces match these filters. <button id="o-reset">Show all</button></p>
+      <div class="o-prog" aria-hidden="true"><span id="o-bar"></span></div>
+      </div>
+    </section>
+
+
+        <!-- CONTACT -->
+    <footer class="contact" id="contact" data-theme="paper">
+      <p class="sec-k">Contact</p>
+      <a class="big-mail" href="mailto:angelunzuetaofficial@gmail.com">Let's talk<span>↗</span></a>
+      <div class="c-grid">
+        <div><p class="c-k">Commissions &amp; press</p><a href="mailto:angelunzuetaofficial@gmail.com">angelunzuetaofficial@gmail.com</a></div>
+        <div><p class="c-k">Original artwork</p><a href="https://thegreenroomcomicart.com/artists/angelunzueta/" target="_blank" rel="noopener">The Green Room Comic Art ↗</a></div>
+        <div><p class="c-k">Follow</p><a href="https://www.instagram.com/_angelunzueta_" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/AngelUnzuetaArt" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.amazon.com/author/angelunzueta" target="_blank" rel="noopener">Amazon</a></div>
+      </div>
+      <p class="sig">Unzueta</p>
+      <p class="legal">© 2026 Angel Unzueta. All artwork © the artist and respective rights holders.</p>
+    </footer>
+
+  </main>
+  <!-- DETALLE DE OBRA ORIGINAL -->
+  <div id="dv" class="dv" role="dialog" aria-modal="true" aria-labelledby="dv-t" aria-hidden="true">
+    <div class="dv-stage" id="dv-stage">
+      <img id="dv-img" alt="" draggable="false" />
+      <p class="dv-hint" id="dv-hint">Tap to zoom</p>
+      <span class="dv-loupe" id="dv-loupe" aria-hidden="true"></span>
+    </div>
+    <aside class="dv-info" data-lenis-prevent>
+      <p class="dv-no" id="dv-no"></p>
+      <h2 id="dv-t"></h2>
+      <dl class="dv-meta" id="dv-meta"></dl>
+      <p class="dv-price" id="dv-price"></p>
+      <details class="dv-scale" id="dv-scale"><summary>See it at real size</summary><div id="dv-scale-svg"></div></details>
+      <a class="btn btn-red dv-buy" id="dv-buy" href="#"><span>Enquire / Buy at The Green Room</span></a>
+      <a class="dv-link" href="https://thegreenroomcomicart.com/artists/angelunzueta/" target="_blank" rel="noopener">Angel Unzueta at The Green Room ↗</a>
+      <p class="dv-note">Original artwork. All sales handled exclusively by The Green Room Comic Art.</p>
+      <div class="dv-rel" id="dv-rel"></div>
+      <div class="dv-nav"><button id="dv-p" aria-label="Previous piece">←</button><span id="dv-i"></span><button id="dv-n" aria-label="Next piece">→</button></div>
+    </aside>
+    <button class="dv-x" id="dv-x" aria-label="Close">×</button>
+  </div>
+
+
+</body>
+</html>

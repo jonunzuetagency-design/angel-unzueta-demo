@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b0b0c%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Impact,sans-serif%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23e2382b%22%3EU%3C/text%3E%3C/svg%3E" />
+  <!-- Fuentes locales (src/fonts.css, woff2 subconjunto latin). Precarga solo la principal (titulares). -->
+  <link rel="preload" href="/angel-unzueta-demo/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:site_name" content="Angel Unzueta" />
+  <meta property="og:type" content="website" />
+  <!-- TRANSICIÓN ENTRE PÁGINAS (cortina de tinta) — crítico e inline para que el PRIMER pintado ya salga tapado,
+       en el estado exacto en que terminó la salida, sin esperar al CSS ni al JS del módulo. -->
+  <style>
+    html { background: #0b0b0c; }
+    /* Barrido de tinta = panel que se desplaza + contenido que se desplaza al revés (equivale a un clip-path, pero
+       con transform, que el navegador anima en el compositor: no se congela aunque la página nueva esté cargando). */
+    #curtain { position: fixed; inset: 0; z-index: 190; overflow: hidden; pointer-events: none; transform: translate3d(0, -100%, 0); will-change: transform; }
+    #curtain .ct-in { position: absolute; inset: 0; background: #0b0b0c; display: grid; place-items: center; transform: translate3d(0, 100%, 0); will-change: transform; }
+    #curtain .ct-in::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #e2382b; }
+    html.pt #curtain, html.pt #curtain .ct-in { transform: none; }
+    .ct-logo { font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 4vw, 54px); color: #f1ece2; letter-spacing: .02em; }
+    .ct-logo b { color: #e2382b; }
+    /* el preloader de la home solo en la primera visita de la sesión, nunca en medio de una transición */
+    html.pt #loader, html.seen #loader { display: none; }
+    /* Nota: probé las View Transitions entre documentos (@view-transition) y en Chrome retienen ~0,5 s el primer
+       fotograma animado de la página nueva: la cortina se quedaba quieta. Sin ellas el barrido arranca en ~70 ms. */
+  </style>
+  <script>
+    // Síncrono, antes del primer pintado: si venimos de un enlace interno (marca 'pt') o la página se está
+    // pre-renderizando (solo se activa al pulsar un enlace nuestro), la cortina arranca cerrada.
+    (function () {
+      var h = document.documentElement;
+      try { if (sessionStorage.getItem('pt') || document.prerendering) h.classList.add('pt'); if (sessionStorage.getItem('seen')) h.classList.add('seen'); } catch (e) {}
+    })();
+  </script>
+  <!-- Pre-render de la página de destino al pasar el ratón / tocar (Chrome); en otros navegadores, prefetch desde core.js -->
+  <script type="speculationrules">
+    { "prerender": [{ "source": "document", "eagerness": "moderate",
+        "where": { "and": [ { "href_matches": "/*" },
+          { "not": { "selector_matches": "[target=_blank], .o-art, #n-feature a, #n-grid a, [data-no-prerender]" } } ] } }] }
+  </script>
+
+  <title>Angel Unzueta — Comic Artist</title>
+  <meta name="description" content="Angel Unzueta, comic artist from the Basque Country. Marvel, DC Comics, Lucasfilm, IDW and Paramount. Original artwork available through The Green Room Comic Art." />
+  <meta property="og:title" content="Angel Unzueta — Comic Artist" />
+  <meta property="og:description" content="Angel Unzueta, comic artist from the Basque Country. Marvel, DC Comics, Lucasfilm, IDW and Paramount. Original artwork available through The Green Room Comic Art." />
+  <link rel="canonical" href="https://angelunzueta.com/" />
+  <script type="module" crossorigin src="/angel-unzueta-demo/assets/home-DZHdFxBI.js"></script>
+  <link rel="modulepreload" crossorigin href="/angel-unzueta-demo/assets/core-CAuLW-5y.js">
+  <link rel="modulepreload" crossorigin href="/angel-unzueta-demo/assets/data-V0xtLOZ3.js">
+  <link rel="modulepreload" crossorigin href="/angel-unzueta-demo/assets/wall-B_g8kCgL.js">
+  <link rel="stylesheet" crossorigin href="/angel-unzueta-demo/assets/core-BLLt33HD.css">
+</head>
+<body data-page="/angel-unzueta-demo/" data-theme="ink">
+    <div id="curtain" aria-hidden="true"><div class="ct-in"><span class="ct-logo">Angel <b>Unzueta</b></span></div></div>
+  <div id="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"><em id="c-label"></em></span></div>
+
+  <header id="nav">
+    <a href="/angel-unzueta-demo/" class="logo" data-route="/angel-unzueta-demo/">Angel <b>Unzueta</b></a>
+    <!-- Mismos ítems, orden, textos y URL que angelunzueta.com -->
+    <nav id="menu-nav" aria-label="Main">
+      <a href="/angel-unzueta-demo/" data-route="/angel-unzueta-demo/">Home</a><a href="/angel-unzueta-demo/portfolio/" data-route="/angel-unzueta-demo/portfolio/">Portfolio</a><a href="/angel-unzueta-demo/available-original-artwork/" data-route="/angel-unzueta-demo/available-original-artwork/">Available Original Artwork</a><a href="/angel-unzueta-demo/about/" data-route="/angel-unzueta-demo/about/">About</a><a href="/angel-unzueta-demo/news/" data-route="/angel-unzueta-demo/news/">News</a>
+    </nav>
+    <button id="menu" aria-label="Menu" aria-controls="menu-nav" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+
+  <!-- PRELOADER -->
+  <div id="loader" aria-hidden="true">
+    <div class="ld-top"></div><div class="ld-bot"></div>
+    <div class="ld-in">
+      <p class="ld-name"><span>Angel</span> <span>Unzueta</span></p>
+      <p class="ld-count"><span id="ld-n">0</span>%</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO (Home): halftone que cambia de portada + lupa de tinta -->
+    <section id="top" class="hero" data-section="/angel-unzueta-demo/" data-theme="ink">
+      <canvas id="ht" aria-hidden="true"></canvas>
+      <div class="hero-top">
+        <p class="kicker reveal-line">Comic artist <i></i> Zarautz, Basque Country</p>
+        <p class="hero-idx reveal-line" aria-live="polite"><b id="h-n">01</b><span>/ 03</span><em id="h-cap">Captain America · Cover</em></p>
+      </div>
+      <div class="hero-copy">
+        <h1 class="hero-title" aria-label="Angel Unzueta">
+          <span class="ln ln-1"><span>Angel</span></span>
+          <span class="ln ln-2"><span data-text="Unzueta">Unzueta</span></span>
+        </h1>
+        <div class="hero-row">
+          <p class="hero-sub reveal-line">Professional comic artist specializing in clear storytelling, strong visual narrative and dynamic action.</p>
+          <div class="hero-ctas reveal-line">
+            <a href="/angel-unzueta-demo/portfolio/" data-route="/angel-unzueta-demo/portfolio/" class="btn btn-light"><span>View Portfolio</span></a>
+            <a href="/angel-unzueta-demo/available-original-artwork/" data-route="/angel-unzueta-demo/available-original-artwork/" class="btn btn-ghost"><span>Original Artwork</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-caption reveal-line"><span>Marvel · DC · Star Wars · IDW · Glenat</span></div>
+      <p class="hero-hint"><span></span>Move to reveal the ink</p>
+      <div class="hero-bar" aria-hidden="true"><span id="h-bar"></span></div>
+    </section>
+
+    <!-- CREDITS: marquee + rastro de imágenes -->
+    <section class="credits" id="credits" data-theme="paper">
+      <p class="sec-k">Drawn for</p>
+      <div class="mq" data-mq><div class="mq-track" id="mq"></div></div>
+      <div class="mq mq-2" data-mq data-dir="-1"><div class="mq-track" id="mq2"></div></div>
+      <p class="trail-hint">Draw with your cursor</p>
+    </section>
+
+    <!-- PORTFOLIO: lienzo infinito arrastrable -->
+    <section class="work" id="work" data-theme="paper">
+      <div class="work-head">
+        <div>
+          <p class="sec-k">Portfolio</p>
+          <h2 class="h2">Selected work<br /><em>1993 — today.</em></h2>
+        </div>
+        <div class="work-side">
+          <p class="lead">Selected work from major publishers including Marvel, DC Comics, Star Wars and international editions. Drag the wall. Click any page.</p>
+          <div class="work-tools">
+            <div class="chips" id="chips"><button data-f="Cover">Covers</button><button class="on" data-f="all">All</button><button data-f="Interior">Interiors</button></div>
+            <a class="more-link" href="/angel-unzueta-demo/portfolio/" data-route="/angel-unzueta-demo/portfolio/">Full portfolio <span>→</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="canvas" id="canvas" data-cursor="Drag"><div class="canvas-in" id="canvas-in"></div></div>
+    </section>
+
+    <!-- ARTBOOK + LIBROS: slider de diapositivas a pantalla de sección (misma maqueta que la del Artbook).
+         Diapositiva 1 = la sección del Artbook tal cual. Textos: sus noticias/posts y las fichas oficiales. -->
+    <section class="artbook ab-slider" id="artbook" data-theme="red" aria-roledescription="carousel" aria-label="Artbook and books" tabindex="-1">
+      <div class="ab-slides" id="ab-slides">
+        <article class="ab-slide on" aria-roledescription="slide" aria-label="1 of 4">
+          <div class="ab-img" data-tilt>
+            <img src="/angel-unzueta-demo/art/tienda/angel-unzueta-artbook-2000-2026-l.webp" alt="Angel Unzueta Artbook 2000–2026" loading="lazy" />
+          </div>
+          <div class="ab-copy">
+            <p class="sec-k">New · First artbook</p>
+            <h2 class="h2"><span class="ln"><span>Artbook</span></span><span class="ln"><em>2000 — 2026.</em></span></h2>
+            <p class="lead">Twenty-six years of covers, pages and sketches in one book. Get your copy signed by Angel, or upgrade to a personalized edition.</p>
+            <p class="ab-price">€40</p>
+            <a class="btn btn-dark" href="https://thegreenroomcomicart.com/product/angel-unzueta-artbook-2000-2026/" target="_blank" rel="noopener"><span>Get it at The Green Room ↗</span></a>
+          </div>
+        </article>
+        <article class="ab-slide" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+          <div class="ab-img">
+            <img data-src="/angel-unzueta-demo/art/tienda/tales-of-ulis-the-star-l.webp" alt="Tales of Ulis — The Star, graphic novel by Angel Unzueta" />
+          </div>
+          <div class="ab-copy">
+            <p class="sec-k">Written &amp; illustrated by Angel</p>
+            <h2 class="h2"><span class="ln"><span>Tales of Ulis</span></span><span class="ln"><em>The Star.</em></span></h2>
+            <p class="lead">A short illustrated fable about addiction — a personal project in which Angel is both writer and artist. Originally published in Spain, now available in English.</p>
+            <p class="ab-price">€30</p>
+            <a class="btn btn-dark" href="https://thegreenroomcomicart.com/product/tales-of-ulis-the-star/" target="_blank" rel="noopener"><span>Get it at The Green Room ↗</span></a>
+            <p class="ab-alt"><a href="https://www.amazon.es/dp/B0HH3DM4G5" target="_blank" rel="noopener">Also on Amazon ↗</a><a href="https://www.instagram.com/reel/DdCOCJ4K5vg/" target="_blank" rel="noopener">Watch on Instagram ↗</a></p>
+          </div>
+        </article>
+        <article class="ab-slide" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+          <div class="ab-img">
+            <img data-src="/angel-unzueta-demo/art/libros/poe-dameron-omnibus-l.webp" alt="Star Wars: Poe Dameron Omnibus (Marvel)" />
+          </div>
+          <div class="ab-copy">
+            <p class="sec-k">Marvel · 2026</p>
+            <h2 class="h2"><span class="ln"><span>Poe Dameron</span></span><span class="ln"><em>Omnibus.</em></span></h2>
+            <p class="lead">“Eight years later, this incredible surprise arrived from Marvel: the Star Wars: Poe Dameron Omnibus. Two years of work, hundreds of pages…” — Angel, on Instagram. Collects Star Wars: Poe Dameron #1–31 and Annuals #1–2.</p>
+            <a class="btn btn-dark" href="https://www.penguinrandomhouse.com/books/739855/star-wars-poe-dameron-omnibus-phil-noto-cover-by-charles-soule" target="_blank" rel="noopener"><span>Buy at Penguin Random House ↗</span></a>
+            <p class="ab-alt"><a href="https://www.instagram.com/reel/DdYfgiXCMBd/" target="_blank" rel="noopener">Watch on Instagram ↗</a></p>
+          </div>
+        </article>
+        <article class="ab-slide" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+          <div class="ab-img">
+            <img data-src="/angel-unzueta-demo/art/libros/art-of-star-trek-defiant-l.webp" alt="The Art of Star Trek &amp; Defiant (IDW)" />
+          </div>
+          <div class="ab-copy">
+            <p class="sec-k">IDW · 2026</p>
+            <h2 class="h2"><span class="ln"><span>The Art of</span></span><span class="ln"><em>Star Trek &amp; Defiant.</em></span></h2>
+            <p class="lead">A 216-page hardcover on the art behind IDW’s Star Trek and Defiant comics — covers, concept art and final interiors — with Angel among the featured artists.</p>
+            <a class="btn btn-dark" href="https://www.penguinrandomhouse.com/books/796420/the-art-of-star-trek-and-defiant-by-angel-unzueta-mike-feehan-ramon-rosanas-marcus-to/" target="_blank" rel="noopener"><span>Buy at Penguin Random House ↗</span></a>
+          </div>
+        </article>
+      </div>
+      <button class="ab-arrow ab-prev" id="ab-prev" aria-label="Previous">←</button>
+      <button class="ab-arrow ab-next" id="ab-next" aria-label="Next">→</button>
+      <div class="ab-ui"><p class="ab-count" aria-live="polite"><b id="ab-n">01</b> / 04</p><div class="ab-dots" id="ab-dots"></div><span class="ab-timer" aria-hidden="true"><i id="ab-timer"></i></span></div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="shop" id="shop" data-theme="paper">
+      <div class="shop-head">
+        <p class="sec-k">Prints, pin-ups &amp; books</p>
+        <h2 class="h2">Take a piece<br /><em>home.</em></h2>
+        <p class="lead">Signed prints, the first artbook and original pin-ups, available now at The Green Room.</p>
+      </div>
+      <div class="shop-grid" id="shop-grid"></div>
+    </section>
+
+
+        <!-- CONTACT -->
+    <footer class="contact" id="contact" data-theme="paper">
+      <p class="sec-k">Contact</p>
+      <a class="big-mail" href="mailto:angelunzuetaofficial@gmail.com">Let's talk<span>↗</span></a>
+      <div class="c-grid">
+        <div><p class="c-k">Commissions &amp; press</p><a href="mailto:angelunzuetaofficial@gmail.com">angelunzuetaofficial@gmail.com</a></div>
+        <div><p class="c-k">Original artwork</p><a href="https://thegreenroomcomicart.com/artists/angelunzueta/" target="_blank" rel="noopener">The Green Room Comic Art ↗</a></div>
+        <div><p class="c-k">Follow</p><a href="https://www.instagram.com/_angelunzueta_" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/AngelUnzuetaArt" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.amazon.com/author/angelunzueta" target="_blank" rel="noopener">Amazon</a></div>
+      </div>
+      <p class="sig">Unzueta</p>
+      <p class="legal">© 2026 Angel Unzueta. All artwork © the artist and respective rights holders.</p>
+    </footer>
+
+  </main>
+    <!-- LIGHTBOX -->
+  <div id="lb" aria-hidden="true">
+    <button class="lb-x" id="lb-x" aria-label="Close">×</button>
+    <button class="lb-p" id="lb-p" aria-label="Previous">←</button>
+    <button class="lb-n" id="lb-n" aria-label="Next">→</button>
+    <figure class="lb-fig" id="lb-fig"><img id="lb-img" alt="" /></figure>
+    <p class="lb-cap" id="lb-cap"></p>
+    <button class="lb-read" id="lb-read" hidden>Read the page <span>▸</span></button>
+  </div>
+
+
+
+</body>
+</html>

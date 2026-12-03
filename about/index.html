@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b0b0c%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Impact,sans-serif%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23e2382b%22%3EU%3C/text%3E%3C/svg%3E" />
+  <!-- Fuentes locales (src/fonts.css, woff2 subconjunto latin). Precarga solo la principal (titulares). -->
+  <link rel="preload" href="/angel-unzueta-demo/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:site_name" content="Angel Unzueta" />
+  <meta property="og:type" content="website" />
+  <!-- TRANSICIÓN ENTRE PÁGINAS (cortina de tinta) — crítico e inline para que el PRIMER pintado ya salga tapado,
+       en el estado exacto en que terminó la salida, sin esperar al CSS ni al JS del módulo. -->
+  <style>
+    html { background: #0b0b0c; }
+    /* Barrido de tinta = panel que se desplaza + contenido que se desplaza al revés (equivale a un clip-path, pero
+       con transform, que el navegador anima en el compositor: no se congela aunque la página nueva esté cargando). */
+    #curtain { position: fixed; inset: 0; z-index: 190; overflow: hidden; pointer-events: none; transform: translate3d(0, -100%, 0); will-change: transform; }
+    #curtain .ct-in { position: absolute; inset: 0; background: #0b0b0c; display: grid; place-items: center; transform: translate3d(0, 100%, 0); will-change: transform; }
+    #curtain .ct-in::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #e2382b; }
+    html.pt #curtain, html.pt #curtain .ct-in { transform: none; }
+    .ct-logo { font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 4vw, 54px); color: #f1ece2; letter-spacing: .02em; }
+    .ct-logo b { color: #e2382b; }
+    /* el preloader de la home solo en la primera visita de la sesión, nunca en medio de una transición */
+    html.pt #loader, html.seen #loader { display: none; }
+    /* Nota: probé las View Transitions entre documentos (@view-transition) y en Chrome retienen ~0,5 s el primer
+       fotograma animado de la página nueva: la cortina se quedaba quieta. Sin ellas el barrido arranca en ~70 ms. */
+  </style>
+  <script>
+    // Síncrono, antes del primer pintado: si venimos de un enlace interno (marca 'pt') o la página se está
+    // pre-renderizando (solo se activa al pulsar un enlace nuestro), la cortina arranca cerrada.
+    (function () {
+      var h = document.documentElement;
+      try { if (sessionStorage.getItem('pt') || document.prerendering) h.classList.add('pt'); if (sessionStorage.getItem('seen')) h.classList.add('seen'); } catch (e) {}
+    })();
+  </script>
+  <!-- Pre-render de la página de destino al pasar el ratón / tocar (Chrome); en otros navegadores, prefetch desde core.js -->
+  <script type="speculationrules">
+    { "prerender": [{ "source": "document", "eagerness": "moderate",
+        "where": { "and": [ { "href_matches": "/*" },
+          { "not": { "selector_matches": "[target=_blank], .o-art, #n-feature a, #n-grid a, [data-no-prerender]" } } ] } }] }
+  </script>
+
+  <title>About — Angel Unzueta</title>
+  <meta name="description" content="Angel Unzueta: professional comic artist from the Basque Country with three decades of work for Marvel, DC Comics, Lucasfilm and IDW. Studio in Zarautz." />
+  <meta property="og:title" content="About — Angel Unzueta" />
+  <meta property="og:description" content="Angel Unzueta: professional comic artist from the Basque Country with three decades of work for Marvel, DC Comics, Lucasfilm and IDW. Studio in Zarautz." />
+  <link rel="canonical" href="https://angelunzueta.com/about/" />
+  <script type="module" crossorigin src="/angel-unzueta-demo/assets/about-D8gIjWMn.js"></script>
+  <link rel="modulepreload" crossorigin href="/angel-unzueta-demo/assets/core-CAuLW-5y.js">
+  <link rel="modulepreload" crossorigin href="/angel-unzueta-demo/assets/data-V0xtLOZ3.js">
+  <link rel="stylesheet" crossorigin href="/angel-unzueta-demo/assets/core-BLLt33HD.css">
+</head>
+<body data-page="/angel-unzueta-demo/about/" data-theme="ink">
+    <div id="curtain" aria-hidden="true"><div class="ct-in"><span class="ct-logo">Angel <b>Unzueta</b></span></div></div>
+  <div id="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"><em id="c-label"></em></span></div>
+
+  <header id="nav">
+    <a href="/angel-unzueta-demo/" class="logo" data-route="/angel-unzueta-demo/">Angel <b>Unzueta</b></a>
+    <!-- Mismos ítems, orden, textos y URL que angelunzueta.com -->
+    <nav id="menu-nav" aria-label="Main">
+      <a href="/angel-unzueta-demo/" data-route="/angel-unzueta-demo/">Home</a><a href="/angel-unzueta-demo/portfolio/" data-route="/angel-unzueta-demo/portfolio/">Portfolio</a><a href="/angel-unzueta-demo/available-original-artwork/" data-route="/angel-unzueta-demo/available-original-artwork/">Available Original Artwork</a><a href="/angel-unzueta-demo/about/" data-route="/angel-unzueta-demo/about/">About</a><a href="/angel-unzueta-demo/news/" data-route="/angel-unzueta-demo/news/">News</a>
+    </nav>
+    <button id="menu" aria-label="Menu" aria-controls="menu-nav" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+
+  <main>
+    <!-- ABOUT
+         Foto principal: retrato de Ángel en su estudio, la misma que usa en angelunzueta.com/about (y Comic Barcelona).
+         .film-slot[data-film="about"] = hueco preparado para el vídeo del estudio (src/film.js + src/studio.json). -->
+    <section class="about page-first" id="about" data-theme="ink">
+      <div class="about-grid">
+        <div class="about-media">
+          <div class="film-slot portrait" data-film="about">
+            <img class="film-poster" src="/angel-unzueta-demo/art/about/angel-studio-m.webp" srcset="/angel-unzueta-demo/art/about/angel-studio-s.webp 560w, /angel-unzueta-demo/art/about/angel-studio-m.webp 960w, /angel-unzueta-demo/art/about/angel-studio-l.webp 1536w" sizes="(max-width: 900px) 92vw, 46vw" width="1536" height="1024" alt="Angel Unzueta in his studio in Zarautz" fetchpriority="high" />
+            <canvas class="film-canvas" aria-hidden="true"></canvas>
+            <p class="film-tag"><span></span>Studio film · coming soon</p>
+          </div>
+          <p class="photo-credit">Angel Unzueta in his studio. Photo: angelunzueta.com</p>
+        </div>
+        <div class="about-copy">
+          <p class="sec-k">About</p>
+          <h1 class="h1">The artist<br /><em>behind the ink.</em></h1>
+          <!-- Texto actual de angelunzueta.com/about (literal) -->
+          <div class="about-intro">
+            <p class="lead big">Angel Unzueta is a professional comic artist with extensive experience in the American and European comic industry.</p>
+            <p class="lead">His work includes major titles for Marvel, DC Comics, Lucas Films, IDW, Paramount and international publishers. Known for strong narrative composition and dynamic storytelling, his art combines classical draftsmanship with contemporary visual impact.</p>
+            <p class="lead">He is currently represented by <a href="https://thegreenroomcomicart.com/artists/angelunzueta/" target="_blank" rel="noopener">The Green Room Comic Art</a> for original artwork.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CIFRAS en viñetas de cómic, con contador -->
+      <ul class="stats" aria-label="Key facts">
+        <li class="stat"><span class="stat-k">In comics since</span><b class="stat-n" data-count="1993" data-from="1960">1993</b><span class="stat-d">Active as a comic artist<sup class="fn"><a href="#src-2" data-tip="Comic Barcelona 2026 — guest profile">2</a></sup></span></li>
+        <li class="stat"><span class="stat-k">Born in</span><b class="stat-n stat-word" data-type="Ordizia">Ordizia</b><span class="stat-d">Gipuzkoa · studio in Zarautz<sup class="fn"><a href="#src-1" data-tip="Onda Vasca / Deia, 10 Oct 2022">1</a></sup></span></li>
+        <li class="stat"><span class="stat-k">Star Trek: Defiant</span><b class="stat-n" data-count="2" data-from="0" data-suffix=" years">2 years</b><span class="stat-d">Regular series artist at IDW<sup class="fn"><a href="#src-2" data-tip="Comic Barcelona 2026 — guest profile">2</a></sup></span></li>
+      </ul>
+
+      <!-- CITAS como bocadillos, junto a fotos suyas -->
+      <div class="talk">
+        <figure class="talk-photo">
+          <img src="/angel-unzueta-demo/art/about/angel-studio-m.webp" width="1536" height="1024" alt="Angel Unzueta in his studio in Zarautz" loading="lazy" decoding="async" />
+          <!-- FOTO DE PRENSA: pendiente de permiso / sustituir por foto propia de Ángel -->
+          <figcaption>Angel Unzueta in his studio. Photo: angelunzueta.com</figcaption>
+        </figure>
+        <div class="bubbles">
+          <blockquote class="bubble b1">
+            <p>I read my first Captain America comic when I was eight, and it blew me away.</p>
+            <cite>Onda Vasca / Deia, 2022 · translated from Spanish<sup class="fn"><a href="#src-1" data-tip="Onda Vasca / Deia, 10 Oct 2022">1</a></sup></cite>
+          </blockquote>
+          <blockquote class="bubble b2">
+            <p>I love big challenges.</p>
+            <cite>On joining Star Trek: Defiant · IDW, 2022<sup class="fn"><a href="#src-4" data-tip="IDW Publishing, 11 Oct 2022">4</a></sup></cite>
+          </blockquote>
+          <blockquote class="bubble b3">
+            <p>There aren’t many of us who can draw a monthly title without any problem.</p>
+            <cite>Onda Vasca / Deia, 2022 · translated from Spanish<sup class="fn"><a href="#src-1" data-tip="Onda Vasca / Deia, 10 Oct 2022">1</a></sup></cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAYECTORIA: viñetas con scroll horizontal (escritorio) / verticales (móvil). Cada dato con su fuente. -->
+    <section class="career" id="career" aria-label="Career" data-theme="paper">
+      <div class="career-pin">
+        <div class="career-head">
+          <p class="sec-k">Career</p>
+          <h2 class="h2">Three decades<br /><em>on the page.</em></h2>
+          <p class="career-hint" aria-hidden="true">Scroll <span>→</span></p>
+        </div>
+        <ol class="strip" id="strip">
+          <li class="panel p-type">
+            <span class="p-year">Early ’90s</span>
+            <div class="p-art p-halftone" aria-hidden="true"><span>Forum</span></div>
+            <div class="p-body">
+              <p class="p-pubs"><i>Forum · Planeta</i></p>
+              <h3>From design studio to comics</h3>
+              <p class="p-short">Illustrator and graphic designer. His first comic: <em>Neck and Cold</em>.</p>
+              <div class="p-more" hidden><p>He sends samples to Forum (Planeta); his first job there is <em>Neck and Cold</em>, with Cels Piñol.<sup class="fn"><a href="#src-1" data-tip="Onda Vasca / Deia, 10 Oct 2022">1</a></sup></p></div>
+              <button class="p-toggle" aria-expanded="false">More</button>
+            </div>
+          </li>
+          <li class="panel">
+            <span class="p-year">1998–01</span>
+            <button class="p-art" data-lb="flash--2" aria-label="View The Flash page"><img src="/angel-unzueta-demo/art/portfolio/flash--2-s.webp" alt="The Flash, interior page by Angel Unzueta" loading="lazy" decoding="async" /></button>
+            <div class="p-body">
+              <p class="p-pubs"><i>DC Comics</i><i>Fleetway</i></p>
+              <h3>New York, then DC</h3>
+              <p class="p-short">He moves to New York to meet publishers in person — and starts drawing <em>The Flash</em> for DC.</p>
+              <div class="p-more" hidden><p>Late 1990s: DC Comics, <em>The Flash</em> and <em>Green Lantern</em>.<sup class="fn"><a href="#src-1" data-tip="Onda Vasca / Deia, 10 Oct 2022">1</a></sup> Credits include <em>2000 AD</em> #1076 (Fleetway, 1998), <em>Legion of Super-Heroes</em> #124–125 (2000) and <em>The Flash</em> #164–169 (2000–2001).<sup class="fn"><a href="#src-3" data-tip="Wikipedia — bibliography">3</a></sup> He belongs to the second wave of Spanish creators in the American market, and was an early adopter of digital tools.<sup class="fn"><a href="#src-2" data-tip="Comic Barcelona 2026 — guest profile">2</a></sup></p></div>
+              <button class="p-toggle" aria-expanded="false">More</button>
+            </div>
+          </li>
+          <li class="panel">
+            <span class="p-year">2007–13</span>
+            <button class="p-art" data-lb="titans14cover" aria-label="View Titans #14 cover"><img src="/angel-unzueta-demo/art/portfolio/titans14cover-s.webp" alt="Titans #14 cover by Angel Unzueta" loading="lazy" decoding="async" /></button>
+            <div class="p-body">
+              <p class="p-pubs"><i>DC Comics</i></p>
+              <h3>Back at DC</h3>
+              <p class="p-short">After seven years away running an agency, he returns: <em>Green Lantern Corps</em>, <em>Titans</em>, <em>Teen Titans</em>.</p>
+              <div class="p-more" hidden><p>He ran a communications agency with his brother for seven years.<sup class="fn"><a href="#src-1" data-tip="Onda Vasca / Deia, 10 Oct 2022">1</a></sup> <em>Green Lantern Corps</em> #14–17 (2007), <em>Titans</em> (2009–2010), <em>Teen Titans</em> #23–24 (2013).<sup class="fn"><a href="#src-3" data-tip="Wikipedia — bibliography">3</a></sup></p></div>
+              <button class="p-toggle" aria-expanded="false">More</button>
+            </div>
+          </li>
+          <li class="panel p-type">
+            <span class="p-year">2012–15</span>
+            <div class="p-art p-halftone" aria-hidden="true"><span>BD</span></div>
+            <div class="p-body">
+              <p class="p-pubs"><i>Franco-Belgian market</i></p>
+              <h3>Bande dessinée</h3>
+              <p class="p-short">Two albums with writer Koldo Azpitarte.</p>
+              <div class="p-more" hidden><p><em>Chasseurs de reliques</em> (2012) and <em>Face d’Ange</em> (2015).<sup class="fn"><a href="#src-1" data-tip="Onda Vasca / Deia, 10 Oct 2022">1</a></sup><sup class="fn"><a href="#src-2" data-tip="Comic Barcelona 2026 — guest profile">2</a></sup></p></div>
+              <button class="p-toggle" aria-expanded="false">More</button>
+            </div>
+          </li>
+          <li class="panel">
+            <span class="p-year">2014 →</span>
+            <button class="p-art" data-lb="star-wars-67-page11-5" aria-label="View Star Wars #67 page"><img src="/angel-unzueta-demo/art/portfolio/star-wars-67-page11-5-s.webp" alt="Star Wars #67, page 11, by Angel Unzueta" loading="lazy" decoding="async" /></button>
+            <div class="p-body">
+              <p class="p-pubs"><i>Marvel</i><i>Lucasfilm</i></p>
+              <h3>Marvel &amp; Star Wars</h3>
+              <p class="p-short">Wolverine, <em>Shattered Empire</em>, <em>Poe Dameron</em>, Captain America and a regular run on <em>Iron Man</em>.</p>
+              <div class="p-more" hidden><p><em>Death of Wolverine: The Weapon X Program</em> #4–5, <em>Star Wars: Shattered Empire</em> #2–3, <em>Star Wars Annual</em> #1, <em>Captain America: Sam Wilson</em>, <em>Poe Dameron</em>.<sup class="fn"><a href="#src-3" data-tip="Wikipedia — bibliography">3</a></sup> Also <em>Cable &amp; X-Force</em> and <em>Iron Man</em> as regular artist.<sup class="fn"><a href="#src-1" data-tip="Onda Vasca / Deia, 10 Oct 2022">1</a></sup></p></div>
+              <button class="p-toggle" aria-expanded="false">More</button>
+            </div>
+          </li>
+          <li class="panel">
+            <span class="p-year">2022</span>
+            <button class="p-art" data-lb="capironman1-page07-1" aria-label="View Captain America &amp; Iron Man page"><img src="/angel-unzueta-demo/art/portfolio/capironman1-page07-1-s.webp" alt="Captain America &amp; Iron Man #1, page 7, by Angel Unzueta" loading="lazy" decoding="async" /></button>
+            <figure class="p-photo"><img src="/angel-unzueta-demo/art/originales/ca-50x36oil-2-s.webp" alt="Captain America, original oil painting by Angel Unzueta" loading="lazy" decoding="async" /><figcaption>Captain America · original, oils</figcaption></figure>
+            <div class="p-body">
+              <p class="p-pubs"><i>Marvel</i></p>
+              <h3>Captain America/Iron Man · <em>Ulis</em></h3>
+              <p class="p-short">Five issues for Marvel — and his debut as writer and artist with <em>Historias de Ulis</em>.</p>
+              <div class="p-more" hidden><p>Five issues of <em>Captain America/Iron Man</em>.<sup class="fn"><a href="#src-1" data-tip="Onda Vasca / Deia, 10 Oct 2022">1</a></sup> The illustrated fable <em>Historias de Ulis</em> marks his debut as a complete author.<sup class="fn"><a href="#src-2" data-tip="Comic Barcelona 2026 — guest profile">2</a></sup></p></div>
+              <button class="p-toggle" aria-expanded="false">More</button>
+            </div>
+          </li>
+          <li class="panel">
+            <span class="p-year">2023–25</span>
+            <button class="p-art" data-lb="st-defiant-14-page06" aria-label="View Star Trek: Defiant page"><img src="/angel-unzueta-demo/art/portfolio/st-defiant-14-page06-s.webp" alt="Star Trek: Defiant #14, page 6, by Angel Unzueta" loading="lazy" decoding="async" /></button>
+            <figure class="p-photo"><img src="/angel-unzueta-demo/art/portfolio/01-s.webp" alt="Star Trek cover by Angel Unzueta" loading="lazy" decoding="async" /><figcaption>Star Trek · cover</figcaption></figure>
+            <div class="p-body">
+              <p class="p-pubs"><i>IDW</i><i>Paramount</i></p>
+              <h3>Star Trek: Defiant</h3>
+              <p class="p-short">Series artist on IDW’s <em>Star Trek: Defiant</em>, written by Christopher Cantwell.</p>
+              <div class="p-more" hidden><p>Announced at New York Comic Con 2022, launched March 2023.<sup class="fn"><a href="#src-4" data-tip="IDW Publishing, 11 Oct 2022">4</a></sup> Two years as the regular artist.<sup class="fn"><a href="#src-2" data-tip="Comic Barcelona 2026 — guest profile">2</a></sup></p></div>
+              <button class="p-toggle" aria-expanded="false">More</button>
+            </div>
+          </li>
+          <li class="panel">
+            <span class="p-year">2026</span>
+            <button class="p-art" data-lb="artbook" aria-label="View the artbook"><img src="/angel-unzueta-demo/art/tienda/angel-unzueta-artbook-2000-2026-s.webp" alt="Selected Artworks 2000–2026, art book by Angel Unzueta" loading="lazy" decoding="async" /></button>
+            <figure class="p-photo"><img src="/angel-unzueta-demo/art/news/tales-of-ulis-s.webp" alt="Tales of Ulis — The Star, English edition" loading="lazy" decoding="async" /><figcaption>Tales of Ulis — The Star</figcaption></figure>
+            <div class="p-body">
+              <p class="p-pubs"><i>IDW</i><i>The Green Room</i></p>
+              <h3>Art books &amp; Barcelona</h3>
+              <p class="p-short"><em>Selected Artworks 2000–2026</em>, <em>Tales of Ulis</em> in English, and Comic Barcelona.</p>
+              <div class="p-more" hidden><p>Featured in <em>The Art of Star Trek &amp; Defiant</em> (IDW).<sup class="fn"><a href="#src-5" data-tip="Penguin Random House — IDW, 2026">5</a></sup> <em>Selected Artworks 2000–2026</em>, introduced by Koldo Azpitarte, and the English edition of <em>Tales of Ulis — The Star</em>.<sup class="fn"><a href="#src-6" data-tip="angelunzueta.com — News">6</a></sup> Guest at Comic Barcelona 2026, signing at The Green Room stand.<sup class="fn"><a href="#src-2" data-tip="Comic Barcelona 2026 — guest profile">2</a></sup></p></div>
+              <button class="p-toggle" aria-expanded="false">More</button>
+            </div>
+          </li>
+        </ol>
+        <div class="strip-prog" aria-hidden="true"><span id="strip-bar"></span></div>
+      </div>
+    </section>
+
+    <section class="sources-wrap" aria-label="Sources" data-theme="paper">
+      <details class="sources-box">
+        <summary>Sources &amp; photo credits</summary>
+        <ol class="sources">
+          <li id="src-1"><a href="https://www.ondavasca.com/el-capitan-america-es-vasco/" target="_blank" rel="noopener">Onda Vasca / Deia — “El Capitán América es vasco” (10 Oct 2022)</a></li>
+          <li id="src-2"><a href="https://www.comic-barcelona.com/en/guests.cfm/id/41689/angel-unzueta.htm" target="_blank" rel="noopener">Comic Barcelona 2026 — Guest profile: Ángel Unzueta</a></li>
+          <li id="src-3"><a href="https://en.wikipedia.org/wiki/Angel_Unzueta" target="_blank" rel="noopener">Wikipedia — Angel Unzueta (bibliography)</a></li>
+          <li id="src-4"><a href="https://idwpublishing.com/blogs/news/chris-cantwell-angel-unzueta-expand-idw-new-star-trek-continuity-with-star-trek-defiant" target="_blank" rel="noopener">IDW Publishing — Star Trek: Defiant announcement (11 Oct 2022)</a></li>
+          <li id="src-5"><a href="https://www.penguinrandomhouse.com/books/796420/the-art-of-star-trek-and-defiant-by-angel-unzueta-mike-feehan-ramon-rosanas-marcus-to/" target="_blank" rel="noopener">Penguin Random House — The Art of Star Trek &amp; Defiant (IDW, 2026)</a></li>
+          <li id="src-6"><a href="/angel-unzueta-demo/news/" data-route="/angel-unzueta-demo/news/">Angel Unzueta — News (angelunzueta.com)</a></li>
+        </ol>
+        <p class="credits-note">Photo: portrait from angelunzueta.com.</p>
+      </details>
+    </section>
+
+
+    <!-- STUDIO (nuevo, debajo de About)
+         Sección "scroll-driven" lista para el vídeo del estudio. Mientras src/studio.json tenga frames: 0, se ve el
+         modo provisional: obras reales de Ángel ordenadas por técnica. Cuando Jon grabe el vídeo:
+         scripts/studio-frames.sh → public/studio/frames/*.webp y src/studio.json → el canvas lo reproduce con el scroll. -->
+    <section class="studio" id="studio" aria-label="Studio" data-theme="studio">
+      <div class="studio-pin">
+        <div class="film-slot studio-stage" data-film="studio">
+          <div class="st-placeholder" id="st-ph"></div>
+          <canvas class="film-canvas" aria-hidden="true"></canvas>
+          <div class="st-dots" aria-hidden="true"></div>
+        </div>
+        <div class="st-ui">
+          <div class="st-top">
+            <p class="sec-k">Studio</p>
+            <p class="film-tag"><span></span>Studio film · coming soon</p>
+          </div>
+          <h2 class="st-title"><span class="ln"><span>Zarautz,</span></span><span class="ln"><em>Basque Country.</em></span></h2>
+          <div class="st-chap" id="st-chap" aria-live="polite"></div>
+          <div class="st-prog" aria-hidden="true"><span id="st-bar"></span></div>
+        </div>
+      </div>
+    </section>
+
+
+        <!-- CONTACT -->
+    <footer class="contact" id="contact" data-theme="paper">
+      <p class="sec-k">Contact</p>
+      <a class="big-mail" href="mailto:angelunzuetaofficial@gmail.com">Let's talk<span>↗</span></a>
+      <div class="c-grid">
+        <div><p class="c-k">Commissions &amp; press</p><a href="mailto:angelunzuetaofficial@gmail.com">angelunzuetaofficial@gmail.com</a></div>
+        <div><p class="c-k">Original artwork</p><a href="https://thegreenroomcomicart.com/artists/angelunzueta/" target="_blank" rel="noopener">The Green Room Comic Art ↗</a></div>
+        <div><p class="c-k">Follow</p><a href="https://www.instagram.com/_angelunzueta_" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/AngelUnzuetaArt" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.amazon.com/author/angelunzueta" target="_blank" rel="noopener">Amazon</a></div>
+      </div>
+      <p class="sig">Unzueta</p>
+      <p class="legal">© 2026 Angel Unzueta. All artwork © the artist and respective rights holders.</p>
+    </footer>
+
+  </main>
+
+    <!-- LIGHTBOX -->
+  <div id="lb" aria-hidden="true">
+    <button class="lb-x" id="lb-x" aria-label="Close">×</button>
+    <button class="lb-p" id="lb-p" aria-label="Previous">←</button>
+    <button class="lb-n" id="lb-n" aria-label="Next">→</button>
+    <figure class="lb-fig" id="lb-fig"><img id="lb-img" alt="" /></figure>
+    <p class="lb-cap" id="lb-cap"></p>
+    <button class="lb-read" id="lb-read" hidden>Read the page <span>▸</span></button>
+  </div>
+
+
+</body>
+</html>

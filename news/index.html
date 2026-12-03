@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b0b0c%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Impact,sans-serif%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23e2382b%22%3EU%3C/text%3E%3C/svg%3E" />
+  <!-- Fuentes locales (src/fonts.css, woff2 subconjunto latin). Precarga solo la principal (titulares). -->
+  <link rel="preload" href="/angel-unzueta-demo/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:site_name" content="Angel Unzueta" />
+  <meta property="og:type" content="website" />
+  <!-- TRANSICIÓN ENTRE PÁGINAS (cortina de tinta) — crítico e inline para que el PRIMER pintado ya salga tapado,
+       en el estado exacto en que terminó la salida, sin esperar al CSS ni al JS del módulo. -->
+  <style>
+    html { background: #0b0b0c; }
+    /* Barrido de tinta = panel que se desplaza + contenido que se desplaza al revés (equivale a un clip-path, pero
+       con transform, que el navegador anima en el compositor: no se congela aunque la página nueva esté cargando). */
+    #curtain { position: fixed; inset: 0; z-index: 190; overflow: hidden; pointer-events: none; transform: translate3d(0, -100%, 0); will-change: transform; }
+    #curtain .ct-in { position: absolute; inset: 0; background: #0b0b0c; display: grid; place-items: center; transform: translate3d(0, 100%, 0); will-change: transform; }
+    #curtain .ct-in::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #e2382b; }
+    html.pt #curtain, html.pt #curtain .ct-in { transform: none; }
+    .ct-logo { font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 4vw, 54px); color: #f1ece2; letter-spacing: .02em; }
+    .ct-logo b { color: #e2382b; }
+    /* el preloader de la home solo en la primera visita de la sesión, nunca en medio de una transición */
+    html.pt #loader, html.seen #loader { display: none; }
+    /* Nota: probé las View Transitions entre documentos (@view-transition) y en Chrome retienen ~0,5 s el primer
+       fotograma animado de la página nueva: la cortina se quedaba quieta. Sin ellas el barrido arranca en ~70 ms. */
+  </style>
+  <script>
+    // Síncrono, antes del primer pintado: si venimos de un enlace interno (marca 'pt') o la página se está
+    // pre-renderizando (solo se activa al pulsar un enlace nuestro), la cortina arranca cerrada.
+    (function () {
+      var h = document.documentElement;
+      try { if (sessionStorage.getItem('pt') || document.prerendering) h.classList.add('pt'); if (sessionStorage.getItem('seen')) h.classList.add('seen'); } catch (e) {}
+    })();
+  </script>
+  <!-- Pre-render de la página de destino al pasar el ratón / tocar (Chrome); en otros navegadores, prefetch desde core.js -->
+  <script type="speculationrules">
+    { "prerender": [{ "source": "document", "eagerness": "moderate",
+        "where": { "and": [ { "href_matches": "/*" },
+          { "not": { "selector_matches": "[target=_blank], .o-art, #n-feature a, #n-grid a, [data-no-prerender]" } } ] } }] }
+  </script>
+
+  <title>News — Angel Unzueta</title>
+  <meta name="description" content="News from Angel Unzueta: new illustrations, books, and new pieces at The Green Room Comic Art." />
+  <meta property="og:title" content="News — Angel Unzueta" />
+  <meta property="og:description" content="News from Angel Unzueta: new illustrations, books, and new pieces at The Green Room Comic Art." />
+  <link rel="canonical" href="https://angelunzueta.com/news/" />
+  <script type="module" crossorigin src="/angel-unzueta-demo/assets/news-2_q6Lyz-.js"></script>
+  <link rel="modulepreload" crossorigin href="/angel-unzueta-demo/assets/core-CAuLW-5y.js">
+  <link rel="stylesheet" crossorigin href="/angel-unzueta-demo/assets/core-BLLt33HD.css">
+</head>
+<body data-page="/angel-unzueta-demo/news/" data-theme="paper">
+    <div id="curtain" aria-hidden="true"><div class="ct-in"><span class="ct-logo">Angel <b>Unzueta</b></span></div></div>
+  <div id="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"><em id="c-label"></em></span></div>
+
+  <header id="nav">
+    <a href="/angel-unzueta-demo/" class="logo" data-route="/angel-unzueta-demo/">Angel <b>Unzueta</b></a>
+    <!-- Mismos ítems, orden, textos y URL que angelunzueta.com -->
+    <nav id="menu-nav" aria-label="Main">
+      <a href="/angel-unzueta-demo/" data-route="/angel-unzueta-demo/">Home</a><a href="/angel-unzueta-demo/portfolio/" data-route="/angel-unzueta-demo/portfolio/">Portfolio</a><a href="/angel-unzueta-demo/available-original-artwork/" data-route="/angel-unzueta-demo/available-original-artwork/">Available Original Artwork</a><a href="/angel-unzueta-demo/about/" data-route="/angel-unzueta-demo/about/">About</a><a href="/angel-unzueta-demo/news/" data-route="/angel-unzueta-demo/news/">News</a>
+    </nav>
+    <button id="menu" aria-label="Menu" aria-controls="menu-nav" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+
+  <main>
+    <!-- NEWS: noticias de la web + Instagram (API oficial) + The Green Room (RSS), un solo JSON (src/news.json) -->
+    <section class="news page-first" id="news" data-theme="paper">
+      <div class="news-head">
+        <div>
+          <p class="sec-k">News</p>
+          <h1 class="h1">Fresh<br /><em>from the drawing board.</em></h1>
+        </div>
+        <div class="news-side">
+          <div class="chips" id="n-chips"></div>
+          <a class="btn btn-ghost-dark" href="https://www.instagram.com/_angelunzueta_" target="_blank" rel="noopener"><span>Follow on Instagram ↗</span></a>
+        </div>
+      </div>
+      <div class="n-feature" id="n-feature"></div>
+      <div class="n-grid" id="n-grid"></div>
+      <div class="n-more"><button class="btn btn-dark" id="n-more"><span>Load more</span></button></div>
+      <p class="n-note" id="n-note"></p>
+    </section>
+
+
+        <!-- CONTACT -->
+    <footer class="contact" id="contact" data-theme="paper">
+      <p class="sec-k">Contact</p>
+      <a class="big-mail" href="mailto:angelunzuetaofficial@gmail.com">Let's talk<span>↗</span></a>
+      <div class="c-grid">
+        <div><p class="c-k">Commissions &amp; press</p><a href="mailto:angelunzuetaofficial@gmail.com">angelunzuetaofficial@gmail.com</a></div>
+        <div><p class="c-k">Original artwork</p><a href="https://thegreenroomcomicart.com/artists/angelunzueta/" target="_blank" rel="noopener">The Green Room Comic Art ↗</a></div>
+        <div><p class="c-k">Follow</p><a href="https://www.instagram.com/_angelunzueta_" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/AngelUnzuetaArt" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.amazon.com/author/angelunzueta" target="_blank" rel="noopener">Amazon</a></div>
+      </div>
+      <p class="sig">Unzueta</p>
+      <p class="legal">© 2026 Angel Unzueta. All artwork © the artist and respective rights holders.</p>
+    </footer>
+
+  </main>
+  <!-- LECTOR DE NOTICIAS -->
+  <div id="rd" class="rd" role="dialog" aria-modal="true" aria-labelledby="rd-t" aria-hidden="true">
+    <article class="rd-in" data-lenis-prevent>
+      <button class="rd-x" id="rd-x" aria-label="Close">×</button>
+      <figure class="rd-fig"><img id="rd-img" alt="" /></figure>
+      <div class="rd-body">
+        <p class="rd-k" id="rd-k"></p>
+        <h2 id="rd-t"></h2>
+        <div class="rd-html" id="rd-html"></div>
+      </div>
+    </article>
+  </div>
+
+
+</body>
+</html>
